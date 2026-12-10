@@ -24,7 +24,7 @@ const FanNotice = () => {
         <p className="mb-2 mt-5 text-[10px] font-semibold uppercase tracking-[0.3em] text-pink-300">Casais VIP</p>
         <h2 id="fan-notice-title" className="font-serif text-3xl font-bold tracking-tight text-pink-50">Vamos conversar?</h2>
         <p className="mx-auto mt-3 max-w-[260px] text-sm leading-relaxed text-pink-100/80">Modelo disponível para conversar com fãs pelo WhatsApp e Telegram.</p>
-        <a href="tg://resolve?domain=meucantinhoovip_bot" className="mt-5 block w-full rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-emerald-900/30 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300">Quero conversar com ela</a>
+        <a href="tg://resolve?domain=meuprivadinhoo_bot" className="mt-5 block w-full rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-4 py-3.5 font-semibold text-white shadow-lg shadow-emerald-900/30 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-300">Quero conversar com ela</a>
         <button type="button" className="mt-3 px-3 py-2 text-xs text-pink-200/70 hover:text-white" onClick={() => setOpen(false)}>Continuar navegando</button>
       </section>
     </dialog>
