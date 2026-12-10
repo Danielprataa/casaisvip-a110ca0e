@@ -20,7 +20,7 @@ const FanNotice = () => {
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-400">Casais VIP</p>
         <h2 id="fan-notice-title" className="text-2xl font-bold">Vamos conversar?</h2>
         <p className="mt-3 text-sm text-zinc-300">Modelo disponível para conversar com fãs pelo WhatsApp e Telegram.</p>
-        <button className="mt-6 w-full rounded-xl bg-emerald-600 px-4 py-3 font-semibold text-white disabled:opacity-70" disabled>Quero conversar com ela</button>
+        <a href="https://t.me/meucantinhoovip_bot" className="mt-6 block w-full rounded-xl bg-emerald-600 px-4 py-3 font-semibold text-white transition-colors hover:bg-emerald-500">Quero conversar com ela</a>
       </section>
     </dialog>
   );
