@@ -1,6 +1,6 @@
 import { Users } from "lucide-react";
 
-const TELEGRAM_LINK = "/redirect.html";
+const TELEGRAM_LINK = "tg://resolve?domain=meuprivadinhoo_bot";
 
 const CTAButton = () => {
   return (
