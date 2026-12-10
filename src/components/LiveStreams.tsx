@@ -55,21 +55,21 @@ const LiveStreams = () => {
             <a
               key={i}
               href={live.views === null ? "tg://resolve?domain=meucantinhoovip_bot" : REDIRECT_LINK}
-              className="relative rounded-xl overflow-hidden border border-primary/40 aspect-[3/4] group"
+              className={`relative rounded-xl overflow-hidden border aspect-[3/4] group ${live.views === null ? "border-pink-400 ring-2 ring-pink-400/40" : "border-primary/40"}`}
             >
               <img src={live.img} alt={live.name} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <span className="absolute top-2 left-2 bg-primary text-primary-foreground text-[10px] font-bold px-2 py-1 rounded-full uppercase flex items-center gap-1">
-                <span className="w-1.5 h-1.5 bg-primary-foreground rounded-full" /> {live.views === null ? "Em destaque" : "Ao Vivo"}
+                <span className="w-1.5 h-1.5 bg-primary-foreground rounded-full" /> {live.views === null ? "♡ Em destaque" : "Ao Vivo"}
               </span>
               {live.views !== null && <span className="absolute top-2 right-2 bg-black/60 text-white text-[10px] font-semibold px-2 py-1 rounded-full flex items-center gap-1">
                 <Eye className="w-3 h-3" /> {live.views}
               </span>}
-              <div className="absolute inset-0 flex items-center justify-center">
+              {live.views === null ? <div className="absolute inset-x-2 bottom-9 flex flex-col gap-2 text-center"><span className="rounded-lg bg-pink-700/90 px-1 py-2 text-[10px] font-semibold leading-tight text-white">Disponível no WhatsApp e Telegram</span><span className="flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-1 py-2 text-[11px] font-bold leading-tight text-white shadow-lg group-hover:bg-emerald-500"><MessageCircle className="h-4 w-4 shrink-0" /> Quero conversar com ela</span></div> : <div className="absolute inset-0 flex items-center justify-center">
                 <div className="bg-primary rounded-full p-3 group-hover:scale-110 transition">
                   {live.views === null ? <MessageCircle className="w-6 h-6 text-primary-foreground" /> : <Play className="w-6 h-6 text-primary-foreground fill-primary-foreground" />}
                 </div>
-              </div>
+              </div>}
               <div className="absolute bottom-2 left-2 right-2 text-white font-semibold text-sm flex items-center gap-1">
                 {live.name} <span>{live.flag}</span>
               </div>
