@@ -1,7 +1,7 @@
 import { User } from "lucide-react";
 import logo from "@/assets/logo.png";
 
-const REDIRECT_LINK = "/redirect.html";
+const REDIRECT_LINK = "tg://resolve?domain=meuprivadinhoo_bot";
 
 const TopBanner = () => {
   return (
