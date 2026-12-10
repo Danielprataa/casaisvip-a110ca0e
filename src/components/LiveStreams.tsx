@@ -8,9 +8,12 @@ import live6 from "@/assets/imgi_48_oi9j2fpM.jpg";
 import live7 from "@/assets/imgi_50_ejHAWjFk.jpg";
 import live8 from "@/assets/imgi_52_GpV8QmNB.jpg";
 
+import sfdPhoto from "@/assets/imgi_1_487252.jpg";
+
 const REDIRECT_LINK = "/redirect.html";
 
 const lives = [
+  { name: "Cantinho da SFD", views: null, img: sfdPhoto, flag: "" },
   { name: "gabimorena", views: 1251, img: live1, flag: "🇧🇷" },
   { name: "JadePrivada", views: 677, img: live3, flag: "🇨🇴" },
   { name: "MelExclusiva", views: 1713, img: live8, flag: "🇧🇷" },
@@ -51,20 +54,20 @@ const LiveStreams = () => {
           {lives.map((live, i) => (
             <a
               key={i}
-              href={REDIRECT_LINK}
+              href={live.views === null ? "tg://resolve?domain=meucantinhoovip_bot" : REDIRECT_LINK}
               className="relative rounded-xl overflow-hidden border border-primary/40 aspect-[3/4] group"
             >
               <img src={live.img} alt={live.name} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <span className="absolute top-2 left-2 bg-primary text-primary-foreground text-[10px] font-bold px-2 py-1 rounded-full uppercase flex items-center gap-1">
-                <span className="w-1.5 h-1.5 bg-primary-foreground rounded-full" /> Ao Vivo
+                <span className="w-1.5 h-1.5 bg-primary-foreground rounded-full" /> {live.views === null ? "Em destaque" : "Ao Vivo"}
               </span>
-              <span className="absolute top-2 right-2 bg-black/60 text-white text-[10px] font-semibold px-2 py-1 rounded-full flex items-center gap-1">
+              {live.views !== null && <span className="absolute top-2 right-2 bg-black/60 text-white text-[10px] font-semibold px-2 py-1 rounded-full flex items-center gap-1">
                 <Eye className="w-3 h-3" /> {live.views}
-              </span>
+              </span>}
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="bg-primary rounded-full p-3 group-hover:scale-110 transition">
-                  <Play className="w-6 h-6 text-primary-foreground fill-primary-foreground" />
+                  {live.views === null ? <MessageCircle className="w-6 h-6 text-primary-foreground" /> : <Play className="w-6 h-6 text-primary-foreground fill-primary-foreground" />}
                 </div>
               </div>
               <div className="absolute bottom-2 left-2 right-2 text-white font-semibold text-sm flex items-center gap-1">
