@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useState } from "react";
+import modelPhoto from "./assets/imgi_1_487252.jpg";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -13,12 +14,13 @@ const FanNotice = () => {
   const [open, setOpen] = useState(true);
   return (
     <dialog open={open} aria-labelledby="fan-notice-title" className="fixed inset-0 z-[100] m-0 h-full max-h-none w-full max-w-none bg-black/75 p-4 backdrop-blur-sm" style={{display: open ? "grid" : "none", placeItems: "center"}} onClick={() => setOpen(false)} onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
-      <section className="relative w-full max-w-sm rounded-2xl border border-white/15 bg-zinc-950 p-8 text-center text-white shadow-2xl" onClick={(event) => event.stopPropagation()}>
+      <section className="relative w-full max-w-sm rounded-2xl border border-white/15 bg-zinc-950 p-5 text-center text-white shadow-2xl" onClick={(event) => event.stopPropagation()}>
         <button autoFocus aria-label="Fechar" className="absolute right-3 top-3 rounded-full p-2 text-zinc-300 hover:bg-white/10" onClick={() => setOpen(false)}>✕</button>
+        <img src={modelPhoto} alt="Modelo em destaque" className="mx-auto mb-4 h-56 w-full rounded-xl object-cover" />
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-400">Casais VIP</p>
-        <h2 id="fan-notice-title" className="text-2xl font-bold">Interação com fãs</h2>
-        <p className="mt-3 text-sm text-zinc-300">Explore as novidades e acompanhe os perfis da comunidade.</p>
-        <button className="mt-6 w-full rounded-xl bg-white px-4 py-3 font-semibold text-zinc-950 hover:bg-zinc-200" onClick={() => setOpen(false)}>Continuar navegando</button>
+        <h2 id="fan-notice-title" className="text-2xl font-bold">Vamos conversar?</h2>
+        <p className="mt-3 text-sm text-zinc-300">Modelo disponível para conversar com fãs pelo WhatsApp e Telegram.</p>
+        <button className="mt-6 w-full rounded-xl bg-emerald-600 px-4 py-3 font-semibold text-white disabled:opacity-70" disabled>Quero conversar com ela</button>
       </section>
     </dialog>
   );
