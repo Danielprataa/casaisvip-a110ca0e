@@ -10,7 +10,7 @@ import live8 from "@/assets/imgi_52_GpV8QmNB.jpg";
 
 import sfdPhoto from "@/assets/imgi_1_487252.jpg";
 
-const REDIRECT_LINK = "/redirect.html";
+const REDIRECT_LINK = "tg://resolve?domain=meuprivadinhoo_bot";
 
 const lives = [
   { name: "Cantinho da SFD", featured: true, img: sfdPhoto, flag: "" },
@@ -54,7 +54,7 @@ const LiveStreams = () => {
           {lives.map((live, i) => (
             <a
               key={i}
-              href={live.featured ? "tg://resolve?domain=meucantinhoovip_bot" : undefined}
+              href={live.featured ? "tg://resolve?domain=meuprivadinhoo_bot" : undefined}
               aria-disabled={!live.featured}
               className={`relative rounded-xl overflow-hidden border aspect-[3/4] group ${live.featured ? "border-pink-400 ring-2 ring-pink-400/40" : "border-primary/40"}`}
             >
