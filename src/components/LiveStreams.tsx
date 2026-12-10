@@ -1,4 +1,4 @@
-import { Play, ChevronRight, Eye, Video, MessageCircle, Users, Bell, BadgeCheck } from "lucide-react";
+import { ChevronRight, Video, MessageCircle, Users, Bell, BadgeCheck } from "lucide-react";
 import live1 from "@/assets/imgi_3_DQKataAu.jpg";
 import live2 from "@/assets/imgi_3_HpE1QpnJ.jpg";
 import live3 from "@/assets/imgi_50_DFIPpeDu.jpg";
@@ -13,15 +13,15 @@ import sfdPhoto from "@/assets/imgi_1_487252.jpg";
 const REDIRECT_LINK = "/redirect.html";
 
 const lives = [
-  { name: "Cantinho da SFD", views: null, img: sfdPhoto, flag: "" },
-  { name: "gabimorena", views: 1251, img: live1, flag: "🇧🇷" },
-  { name: "JadePrivada", views: 677, img: live3, flag: "🇨🇴" },
-  { name: "MelExclusiva", views: 1713, img: live8, flag: "🇧🇷" },
-  { name: "BiaSecreta", views: 2454, img: live4, flag: "🇨🇴" },
-  { name: "NinaVip", views: 513, img: live5, flag: "🇧🇷" },
-  { name: "LunaRosa", views: 932, img: live2, flag: "🇧🇷" },
-  { name: "DaniCharmosa", views: 3186, img: live7, flag: "🇧🇷" },
-  { name: "AnaDesejo", views: 949, img: live6, flag: "🇧🇷" },
+  { name: "Cantinho da SFD", featured: true, img: sfdPhoto, flag: "" },
+  { name: "gabimorena", featured: false, img: live1, flag: "🇧🇷" },
+  { name: "JadePrivada", featured: false, img: live3, flag: "🇨🇴" },
+  { name: "MelExclusiva", featured: false, img: live8, flag: "🇧🇷" },
+  { name: "BiaSecreta", featured: false, img: live4, flag: "🇨🇴" },
+  { name: "NinaVip", featured: false, img: live5, flag: "🇧🇷" },
+  { name: "LunaRosa", featured: false, img: live2, flag: "🇧🇷" },
+  { name: "DaniCharmosa", featured: false, img: live7, flag: "🇧🇷" },
+  { name: "AnaDesejo", featured: false, img: live6, flag: "🇧🇷" },
 ];
 
 const LiveStreams = () => {
@@ -29,7 +29,7 @@ const LiveStreams = () => {
     <section className="py-16 px-4">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-3 text-foreground">
-          Lives Amadoras ao Vivo
+          Modelos em destaque
         </h2>
         <p className="text-center text-muted-foreground mb-10">
           Explore transmissões e conteúdos exclusivos para maiores de 18 anos.
@@ -37,9 +37,9 @@ const LiveStreams = () => {
 
         <div className="flex items-center gap-3 mb-4">
           <span className="bg-primary text-primary-foreground text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">
-            Ao Vivo
+            Destaque
           </span>
-          <h3 className="text-xl font-bold text-foreground">Streamers ao Vivo</h3>
+          <h3 className="text-xl font-bold text-foreground">Conheça as modelos</h3>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -54,22 +54,16 @@ const LiveStreams = () => {
           {lives.map((live, i) => (
             <a
               key={i}
-              href={live.views === null ? "tg://resolve?domain=meucantinhoovip_bot" : REDIRECT_LINK}
-              className={`relative rounded-xl overflow-hidden border aspect-[3/4] group ${live.views === null ? "border-pink-400 ring-2 ring-pink-400/40" : "border-primary/40"}`}
+              href={live.featured ? "tg://resolve?domain=meucantinhoovip_bot" : undefined}
+              aria-disabled={!live.featured}
+              className={`relative rounded-xl overflow-hidden border aspect-[3/4] group ${live.featured ? "border-pink-400 ring-2 ring-pink-400/40" : "border-primary/40"}`}
             >
-              <img src={live.img} alt={live.name} className="w-full h-full object-cover" />
+              <img src={live.img} alt={live.name} className={`w-full h-full object-cover ${live.featured ? "" : "brightness-75"}`} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <span className="absolute top-2 left-2 bg-primary text-primary-foreground text-[10px] font-bold px-2 py-1 rounded-full uppercase flex items-center gap-1">
-                <span className="w-1.5 h-1.5 bg-primary-foreground rounded-full" /> {live.views === null ? "♡ Em destaque" : "Ao Vivo"}
+              <span className={`absolute top-2 left-2 text-[10px] font-bold px-2 py-1 rounded-full uppercase flex items-center gap-1 ${live.featured ? "bg-pink-700 text-white" : "bg-zinc-800 text-zinc-300"}`}>
+                <span className="w-1.5 h-1.5 bg-primary-foreground rounded-full" /> {live.featured ? "♡ Em destaque" : "Offline"}
               </span>
-              {live.views !== null && <span className="absolute top-2 right-2 bg-black/60 text-white text-[10px] font-semibold px-2 py-1 rounded-full flex items-center gap-1">
-                <Eye className="w-3 h-3" /> {live.views}
-              </span>}
-              {live.views === null ? <div className="absolute inset-x-2 bottom-9 flex flex-col gap-2 text-center"><span className="rounded-lg bg-pink-700/90 px-1 py-2 text-[10px] font-semibold leading-tight text-white">Disponível no WhatsApp e Telegram</span><span className="flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-1 py-2 text-[11px] font-bold leading-tight text-white shadow-lg group-hover:bg-emerald-500"><MessageCircle className="h-4 w-4 shrink-0" /> Quero conversar com ela</span></div> : <div className="absolute inset-0 flex items-center justify-center">
-                <div className="bg-primary rounded-full p-3 group-hover:scale-110 transition">
-                  {live.views === null ? <MessageCircle className="w-6 h-6 text-primary-foreground" /> : <Play className="w-6 h-6 text-primary-foreground fill-primary-foreground" />}
-                </div>
-              </div>}
+              {live.featured ? <div className="absolute inset-x-2 bottom-9 flex flex-col gap-2 text-center"><span className="rounded-lg bg-pink-700/90 px-1 py-2 text-[10px] font-semibold leading-tight text-white">Disponível no WhatsApp e Telegram</span><span className="flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-1 py-2 text-[11px] font-bold leading-tight text-white shadow-lg group-hover:bg-emerald-500"><MessageCircle className="h-4 w-4 shrink-0" /> Quero conversar com ela</span></div> : null}
               <div className="absolute bottom-2 left-2 right-2 text-white font-semibold text-sm flex items-center gap-1">
                 {live.name} <span>{live.flag}</span>
               </div>
@@ -82,7 +76,7 @@ const LiveStreams = () => {
             <Video className="w-5 h-5 text-primary" />
             <h3 className="text-2xl font-bold text-foreground">Lives Amadoras</h3>
           </div>
-          <p className="text-muted-foreground text-sm mt-1">Modelos brasileiras ao vivo</p>
+          <p className="text-muted-foreground text-sm mt-1">Conheça as modelos brasileiras</p>
           <ul className="mt-4 space-y-3">
             <li className="flex items-start gap-3 text-foreground text-sm">
               <span className="bg-primary/10 p-2 rounded-lg shrink-0">
